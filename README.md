@@ -1,4 +1,4 @@
-# Adobe 联网阻断工具 · A-do-beBlockTool
+# A-d-obe 联网阻断工具 · A-do-beBlockTool
 
 绿色免安装的 Windows 单文件 GUI 工具，按「已安装的软件」阻止 / 恢复 Adobe 程序联网。
 
