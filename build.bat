@@ -12,11 +12,11 @@ if exist build rmdir /s /q build
 if exist dist rmdir /s /q dist
 
 echo [3/3] 打包绿色单文件 exe...
-python -m PyInstaller -F -w --uac-admin -n AdobeBlockTool --noconfirm --add-data "donate_alipay_display.png;." --add-data "donate_wechat_display.png;." adobe_block_tool.py
+python -m PyInstaller -F -w --uac-admin -n A-do-beBlockTool --noconfirm --add-data "donate_alipay_display.png;." --add-data "donate_wechat_display.png;." A-do-be_block_tool.py
 if errorlevel 1 goto :err
 
 echo.
-echo 打包完成: %~dp0dist\AdobeBlockTool.exe
+echo 打包完成: %~dp0dist\A-do-beBlockTool.exe
 pause
 exit /b 0
 

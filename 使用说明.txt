@@ -13,7 +13,7 @@ Adobe 联网阻断工具 v2.1.0  —— 使用说明
   不写注册表、不装服务、不留后台进程。
 
 二、怎么用
-  1. 把 AdobeBlockTool.exe 放到你自己可写的目录（例如 D:\Tools\ 或桌面）。
+  1. 把 A-do-beBlockTool.exe 放到你自己可写的目录（例如 D:\Tools\ 或桌面）。
      ※ 不要放进 C:\Program Files，否则配置文件可能写不进去。
   2. 双击运行，弹出 UAC 提示时点「是」（防火墙操作必须管理员权限）。
      标题栏右侧有【♥ 打赏支持】按钮，点击后弹出支付宝和微信收款码窗口。
@@ -58,7 +58,7 @@ Adobe 联网阻断工具 v2.1.0  —— 使用说明
 
 五、开发者信息
   创作者：Jason
-  源码：adobe_block_tool.py（Python 3 + Tkinter + pywin32）
+  源码：A-do-be_block_tool.py（Python 3 + Tkinter + pywin32）
   重新打包：双击 build.bat，或执行
     python -m pip install --upgrade pyinstaller pywin32
-    python -m PyInstaller -F -w --uac-admin -n AdobeBlockTool --noconfirm adobe_block_tool.py
+    python -m PyInstaller -F -w --uac-admin -n A-do-beBlockTool --noconfirm A-do-be_block_tool.py

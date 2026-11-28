@@ -5,7 +5,7 @@ __pycache__/
 *.egg-info/
 
 # PyInstaller 构建产物
-# 注意：根目录的 AdobeBlockTool.exe 是对外发布的成品，需要入库，故不排除 *.exe
+# 注意：根目录的 A-do-beBlockTool.exe 是对外发布的成品，需要入库，故不排除 *.exe
 build/
 dist/
 *.spec.bak

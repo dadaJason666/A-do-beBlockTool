@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['adobe_block_tool.py'],
+    ['A-do-be_block_tool.py'],
     pathex=[],
     binaries=[],
     datas=[('donate_alipay_display.png', '.'), ('donate_wechat_display.png', '.')],
@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='AdobeBlockTool',
+    name='A-do-beBlockTool',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
