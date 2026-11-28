@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# PyInstaller 构建产物
+# 注意：根目录的 AdobeBlockTool.exe 是对外发布的成品，需要入库，故不排除 *.exe
+build/
+dist/
+*.spec.bak
+
+# 本机运行配置（保存了个人勾选状态与自定义目录）
+adobe_block_config.json
+
+# 打赏收款码图片（含个人收款信息，按需自行放置，不要入库）
+donate_alipay_display.png
+donate_wechat_display.png
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

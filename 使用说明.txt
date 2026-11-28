@@ -1,0 +1,64 @@
+Adobe 联网阻断工具 v2.1.0  —— 使用说明
+==================================================
+
+一、这是什么
+  绿色免安装单文件工具，用来按「已安装的软件」阻止 / 恢复 Adobe 程序联网。
+  启动时直接读取 Windows「应用和功能」里的 Adobe 程序列表（只读），
+  界面上一行就是一个你电脑上真实安装的软件，如
+  Adobe Photoshop 2024、Adobe Illustrator 2025、Adobe Premiere Pro 2025。
+  勾选一行会阻断该软件安装目录下的所有相关进程；Creative Cloud 的后台进程
+  （CoreSync、CCXProcess、node.exe 等）单独成组，不需要你逐个 exe 去勾。
+  原理：调用 Windows 自带防火墙，为每个 exe 创建「出站 + 入站」两条阻断规则，
+  规则名统一以 AdobeBlockTool_ 开头，方便识别与清理。
+  不写注册表、不装服务、不留后台进程。
+
+二、怎么用
+  1. 把 AdobeBlockTool.exe 放到你自己可写的目录（例如 D:\Tools\ 或桌面）。
+     ※ 不要放进 C:\Program Files，否则配置文件可能写不进去。
+  2. 双击运行，弹出 UAC 提示时点「是」（防火墙操作必须管理员权限）。
+     标题栏右侧有【♥ 打赏支持】按钮，点击后弹出支付宝和微信收款码窗口。
+  3. 工具直接从系统已安装程序列表读取 Adobe 软件名称和安装目录，
+     D 盘、E 盘装的也能识别，约 1 秒完成，不用全盘扫描。
+     界面顶部会显示识别到的已安装程序数量和实际扫描的目录。
+     绿色版/免安装组件可通过【添加目录】手动指定，会被记住。
+  4. 列表按已安装程序分组，例如：
+       Adobe Photoshop 2024          安装目录：D:\软件\photoshop\Adobe Photoshop 2024 · 含 14 个进程
+       Adobe Illustrator 2025        安装目录：D:\软件\Adobe illustrator\... · 含 7 个进程
+       Adobe Premiere Pro 2025       安装目录：D:\软件\Adobe Pr · 含 12 个进程
+       Adobe Creative Cloud（含后台服务）  含 11 个进程：CoreSync.exe、CCXProcess.exe、node.exe…
+     勾选你不想联网的软件（可点「一键全选」/「一键清空」，也可用筛选框搜索）。
+  5. 点【阻止选中程序联网】→ 立即生效，右侧出现「● 已阻断」。
+     部分进程生效会显示「● 部分阻断 n/m」。
+  6. 需要恢复时，勾选同样的软件，点【恢复选中程序联网】删除规则。
+  7. 展开底部「▸ 其他组件（高级）」可以逐个文件勾选没被归类的 exe
+     （崩溃报告器、日志收集器、node.exe 等），用于兜底。
+  8. 勾选状态和自定义目录保存在 exe 同目录的 adobe_block_config.json，
+     下次打开自动还原；旧版配置文件会自动迁移到新格式。
+
+三、常见问题
+  · 双击没反应 / 提示需要权限：右键 exe →「以管理员身份运行」。
+  · 提示「当前不是管理员权限」：点界面上的「以管理员身份重启」。
+  · 找不到某个软件：用【添加目录】指向它的安装文件夹，再点【重新扫描】。
+  · 某个软件一直显示未阻断：展开「其他组件」看真正的联网进程是否在里面，
+    或确认该 exe 路径是否存在、是否被其它安全软件接管。
+  · 升级 / 移动 Adobe 后旧规则失效：防火墙按 exe 绝对路径匹配，路径变了就要重新扫描并阻断；
+    可用 wf.msc 删除 AdobeBlockTool_ 开头的旧规则。
+  · 想彻底清理所有规则：Win+R 输入 wf.msc → 出站/入站规则 → 删除名称以
+    AdobeBlockTool_ 开头的规则即可。
+  · 换电脑：把 exe 和 adobe_block_config.json 一起拷走就行。
+
+四、风险提示
+  · 阻断 Creative Cloud 后 Adobe 账号登录、在线验证、云同步、字体/素材下载、
+    自动更新都会失败；桌面端可能反复报网络错误。
+  · 授权验证类组件被阻断时可能出现「许可证 / 试用失效」提示，恢复联网后一般自动恢复。
+  · 部分 Adobe 组件以系统服务方式运行，防火墙按程序路径匹配仍然有效，
+    如需更彻底，可同时禁用对应的 Windows 服务。
+  · 杀毒软件可能对「提权 + 批量修改防火墙」行为告警，属正常现象。
+  · 本工具仅用于个人本机网络管理，请勿用于规避软件授权合规要求。
+
+五、开发者信息
+  创作者：Jason
+  源码：adobe_block_tool.py（Python 3 + Tkinter + pywin32）
+  重新打包：双击 build.bat，或执行
+    python -m pip install --upgrade pyinstaller pywin32
+    python -m PyInstaller -F -w --uac-admin -n AdobeBlockTool --noconfirm adobe_block_tool.py
