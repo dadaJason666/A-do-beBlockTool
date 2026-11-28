@@ -1,20 +1,20 @@
-# Adobe 联网阻断工具 · AdobeBlockTool
+# A-d-o-be 联网阻断工具 · A-do-be-BlockTool
 
-绿色免安装的 Windows 单文件 GUI 工具，按「已安装的软件」阻止 / 恢复 Adobe 程序联网。
+绿色免安装的 Windows 单文件 GUI 工具，按「已安装的软件」阻止 / 恢复 A-dobe 程序联网。
 
-> 原理：调用 Windows 自带防火墙（`netsh advfirewall`），为每个 exe 创建「出站 + 入站」两条阻断规则，规则名统一以 `AdobeBlockTool_` 开头，便于识别与清理。不写注册表、不装服务、不留后台进程。
+> 原理：调用 Windows 自带防火墙（`netsh advfirewall`），为每个 exe 创建「出站 + 入站」两条阻断规则，规则名统一以 `A-dobeBlockTool_` 开头，便于识别与清理。不写注册表、不装服务、不留后台进程。
 
 ## 功能
 
-- 启动时只读 Windows「应用和功能」中的 Adobe 程序列表，按软件产品分组展示，约 1 秒完成，无需全盘扫描
+- 启动时只读 Windows「应用和功能」中的 A-dobe 程序列表，按软件产品分组展示，约 1 秒完成，无需全盘扫描
 - 勾选一行即阻断该产品安装目录下的所有相关进程；Creative Cloud 后台进程（CoreSync、CCXProcess、node.exe 等）单独成组
 - 支持一键全选 / 清空、筛选框搜索、手动【添加目录】识别绿色版组件
 - 一键恢复：删除对应防火墙规则
-- 勾选状态与自定义目录保存在 exe 同目录的 `adobe_block_config.json`，下次打开自动还原
+- 勾选状态与自定义目录保存在 exe 同目录的 `a-dobe_block_config.json`，下次打开自动还原
 
 ## 使用
 
-下载仓库根目录的 `AdobeBlockTool.exe`，放到自己可写的目录（例如 `D:\Tools\` 或桌面，**不要**放进 `C:\Program Files`），双击运行，UAC 提示点「是」。防火墙操作必须管理员权限。
+下载仓库根目录的 `A-dobeBlockTool.exe`，放到自己可写的目录（例如 `D:\Tools\` 或桌面，**不要**放进 `C:\Program Files`），双击运行，UAC 提示点「是」。防火墙操作必须管理员权限。
 
 完整说明、常见问题与风险提示见 [使用说明.txt](使用说明.txt)。
 
@@ -24,7 +24,7 @@
 
 ```bash
 python -m pip install --upgrade pyinstaller pywin32
-python adobe_block_tool.py
+python a-do-be_block_tool.py
 ```
 
 打包（可直接双击 `build.bat`）：
@@ -33,7 +33,7 @@ python adobe_block_tool.py
 python -m PyInstaller -F -w --uac-admin -n AdobeBlockTool --noconfirm adobe_block_tool.py
 ```
 
-> **打包前请注意**：`build.bat` 与 `AdobeBlockTool.spec` 带有 `--add-data`，会把 `donate_alipay_display.png`、`donate_wechat_display.png` 两张打赏收款码一起打进 exe。这两张图属于个人信息，**未包含在仓库中**（已由 `.gitignore` 排除），直接执行 `build.bat` 会因找不到文件而失败。
+> **打包前请注意**：`build.bat` 与 `A-do-beBlockTool.spec` 带有 `--add-data`，会把 `donate_alipay_display.png`、`donate_wechat_display.png` 两张打赏收款码一起打进 exe。这两张图属于个人信息，**未包含在仓库中**（已由 `.gitignore` 排除），直接执行 `build.bat` 会因找不到文件而失败。
 >
 > - 需要打赏功能：自行把两张图片放到项目根目录后再打包；
 > - 不需要打赏功能：改用上面那条不带 `--add-data` 的命令。源码对图片缺失已有降级处理，打赏窗口会显示「图片缺失」占位而不崩溃。
@@ -42,9 +42,9 @@ python -m PyInstaller -F -w --uac-admin -n AdobeBlockTool --noconfirm adobe_bloc
 
 | 文件 | 说明 |
 | --- | --- |
-| `adobe_block_tool.py` | 主程序源码（Python 3 + Tkinter + pywin32） |
-| `AdobeBlockTool.exe` | 已打包的 v2.1.0 单文件可执行程序 |
-| `AdobeBlockTool.spec` | PyInstaller 配置 |
+| `a-dobe_block_tool.py` | 主程序源码（Python 3 + Tkinter + pywin32） |
+| `Ad-obeBlockTool.exe` | 已打包的 v2.1.0 单文件可执行程序 |
+| `Ado-beBlockTool.spec` | PyInstaller 配置 |
 | `build.bat` | 一键重新打包脚本 |
 | `使用说明.txt` | 完整使用说明、常见问题与风险提示 |
 
